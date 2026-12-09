@@ -22,14 +22,10 @@ function setInstallStatus(card, message) {
   card.querySelector('[data-package-status]').textContent = message;
 }
 
-function setUnpublishedStatus(card, message) {
-  if (!card.hasAttribute('data-available')) setInstallStatus(card, message);
-}
-
 async function showInstallPackage(card, release) {
   const entry = release[card.dataset.package];
   if (entry == null) {
-    setUnpublishedStatus(card, '未发布');
+    setInstallStatus(card, '未发布');
     return;
   }
   const extension = typeof entry.path === 'string' ? entry.path.match(packagePath)?.[1]?.toLowerCase() : undefined;
@@ -37,29 +33,26 @@ async function showInstallPackage(card, release) {
   if (!extension || !Object.hasOwn(formats, extension) ||
       typeof entry.version !== 'string' || !entry.version.trim() || entry.version.length > 64 ||
       (entry.bytes != null && (!Number.isSafeInteger(entry.bytes) || entry.bytes <= 0))) {
-    setUnpublishedStatus(card, '安装包暂不可用');
+    setInstallStatus(card, '安装包暂不可用');
     return;
   }
 
-  const published = card.hasAttribute('data-available');
   let size = entry.bytes;
-  let direct = published && Number.isSafeInteger(size);
-  if (!published) {
-    try {
-      const response = await fetch(entry.path, { method: 'HEAD', cache: 'no-store', redirect: 'error' });
-      const type = (response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
-      const length = Number(response.headers.get('content-length'));
-      direct = response.ok && (type === 'application/octet-stream' || formats[extension].includes(type)) &&
-        Number.isSafeInteger(length) && length > 0 && (entry.bytes == null || entry.bytes === length);
-      if (direct) size = length;
-    } catch {
-      // A release may also provide a verified sharing page for the same APK.
-    }
+  let direct = false;
+  try {
+    const response = await fetch(entry.path, { method: 'HEAD', cache: 'no-store', redirect: 'error' });
+    const type = (response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
+    const length = Number(response.headers.get('content-length'));
+    direct = response.ok && (type === 'application/octet-stream' || formats[extension].includes(type)) &&
+      Number.isSafeInteger(length) && length > 0 && (entry.bytes == null || entry.bytes === length);
+    if (direct) size = length;
+  } catch {
+    // A release may also provide a verified sharing page for the same APK.
   }
   const share = card.dataset.package === 'android' && typeof entry.fallback === 'string' &&
     gofileShare.test(entry.fallback) && Number.isSafeInteger(size);
   if (!direct && !share) {
-    setUnpublishedStatus(card, '安装包暂不可用');
+    setInstallStatus(card, '安装包暂不可用');
     return;
   }
 
@@ -80,7 +73,6 @@ async function showInstallPackage(card, release) {
     checksum.hidden = false;
   }
 
-  if (published) return;
   const download = card.querySelector('[data-package-download]');
   if (direct) {
     download.href = entry.path;
@@ -110,7 +102,7 @@ async function loadRelease() {
     }
     await Promise.all([...cards].map(card => showInstallPackage(card, release)));
   } catch {
-    for (const card of cards) setUnpublishedStatus(card, '暂时无法获取发布状态');
+    for (const card of cards) setInstallStatus(card, '暂时无法获取发布状态');
   }
 }
 

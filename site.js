@@ -41,17 +41,20 @@ async function showInstallPackage(card, release) {
     return;
   }
 
+  const published = card.hasAttribute('data-available');
   let size = entry.bytes;
-  let direct = false;
-  try {
-    const response = await fetch(entry.path, { method: 'HEAD', cache: 'no-store', redirect: 'error' });
-    const type = (response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
-    const length = Number(response.headers.get('content-length'));
-    direct = response.ok && (type === 'application/octet-stream' || formats[extension].includes(type)) &&
-      Number.isSafeInteger(length) && length > 0 && (entry.bytes == null || entry.bytes === length);
-    if (direct) size = length;
-  } catch {
-    // A release may also provide a verified sharing page for the same APK.
+  let direct = published && Number.isSafeInteger(size);
+  if (!published) {
+    try {
+      const response = await fetch(entry.path, { method: 'HEAD', cache: 'no-store', redirect: 'error' });
+      const type = (response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
+      const length = Number(response.headers.get('content-length'));
+      direct = response.ok && (type === 'application/octet-stream' || formats[extension].includes(type)) &&
+        Number.isSafeInteger(length) && length > 0 && (entry.bytes == null || entry.bytes === length);
+      if (direct) size = length;
+    } catch {
+      // A release may also provide a verified sharing page for the same APK.
+    }
   }
   const share = card.dataset.package === 'android' && typeof entry.fallback === 'string' &&
     gofileShare.test(entry.fallback) && Number.isSafeInteger(size);
@@ -77,6 +80,7 @@ async function showInstallPackage(card, release) {
     checksum.hidden = false;
   }
 
+  if (published) return;
   const download = card.querySelector('[data-package-download]');
   if (direct) {
     download.href = entry.path;

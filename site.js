@@ -39,15 +39,21 @@ async function showInstallPackage(card, release) {
 
   let size = entry.bytes;
   let direct = false;
+  const packageCheck = new AbortController();
+  const checkDeadline = setTimeout(() => packageCheck.abort(), 3000);
   try {
-    const response = await fetch(entry.path, { method: 'HEAD', cache: 'no-store', redirect: 'error' });
+    const response = await fetch(entry.path, { method: 'HEAD', redirect: 'error', signal: packageCheck.signal });
     const type = (response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
     const length = Number(response.headers.get('content-length'));
     direct = response.ok && (type === 'application/octet-stream' || formats[extension].includes(type)) &&
       Number.isSafeInteger(length) && length > 0 && (entry.bytes == null || entry.bytes === length);
     if (direct) size = length;
   } catch {
-    // A release may also provide a verified sharing page for the same APK.
+    // A slow CDN check should not hide a versioned package in the release manifest.
+    direct = packageCheck.signal.aborted && Number.isSafeInteger(size) &&
+      typeof entry.sha256 === 'string' && sha256.test(entry.sha256);
+  } finally {
+    clearTimeout(checkDeadline);
   }
   const share = card.dataset.package === 'android' && typeof entry.fallback === 'string' &&
     gofileShare.test(entry.fallback) && Number.isSafeInteger(size);

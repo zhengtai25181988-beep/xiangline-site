@@ -1,11 +1,11 @@
 {
   "android": {
-    "path": "downloads/XiangLine-0.1.0-Android-ARM64-Beta-2003.apk",
-    "version": "0.1.0 (2003)",
+    "path": "downloads/XiangLine-0.1.0-Android-ARM64-Beta-2004.apk",
+    "version": "0.1.0 (2004)",
     "compatibility": "Android 7 及以上 · ARM64",
     "channel": "beta",
-    "bytes": 55837384,
-    "sha256": "910d78c277314a904ecceb13bad79b3c616c6c96c9edb7432fe5a059539eede3"
+    "bytes": 55903188,
+    "sha256": "f3ef26d357aae6b1d7e8cf744e43825c027117c1e2f8d9c86b7f9a655f54e9cf"
   },
   "windows": null,
   "macos": null,

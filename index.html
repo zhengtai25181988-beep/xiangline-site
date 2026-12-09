@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="乡线 XiangLine 是面向海外华人的回国加速器。首版聚焦国内影音，采用 WireGuard 和智能分流。">
+  <meta name="theme-color" content="#102b34">
+  <title>乡线 XiangLine · 回国加速器</title>
+  <link rel="canonical" href="https://xiangline.com/">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./" aria-label="乡线 XiangLine 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>乡线</strong><span>XiangLine</span></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#routing">连接方式</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-cta" href="./downloads.html">应用下载</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <picture class="hero-picture" aria-hidden="true">
+        <source media="(max-width: 680px)" srcset="./assets/coast-small.webp">
+        <img src="./assets/coast.webp" width="1440" height="960" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-status"><span class="status-dot"></span>Android 邀请内测</p>
+          <h1 id="title">在海外，<br><em>连回熟悉的日常。</em></h1>
+          <p class="hero-description">面向海外华人的回国加速器。首版聚焦国内影音，一键连接中国大陆线路。</p>
+          <div class="hero-actions">
+            <a class="button button--coral" href="./downloads.html">下载应用</a>
+            <a class="text-link text-link--light" href="#routing">了解智能分流</a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="线路状态">
+          <span class="hero-note__mark" aria-hidden="true"></span>
+          <div>
+            <strong>中国大陆线路</strong>
+            <span>邀请内测 · 登录后查看线路</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="routing section" id="routing" aria-labelledby="routing-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="routing-title">一键连接，<br>按需走回国线路。</h2>
+          <p>默认智能分流。国内影音按规则走 WireGuard 隧道，其余请求本地直连。</p>
+        </div>
+        <div class="routes" aria-label="智能分流示意">
+          <article class="route route--tunnel">
+            <p class="route-label"><span class="route-icon route-icon--media" aria-hidden="true"></span>匹配规则的国内影音</p>
+            <div class="route-flow" aria-label="你的手机通过乡线隧道连接大陆出口">
+              <span>你的手机</span><i aria-hidden="true"></i><span>乡线隧道</span><i aria-hidden="true"></i><strong>大陆出口</strong>
+            </div>
+          </article>
+          <article class="route route--direct">
+            <p class="route-label"><span class="route-icon route-icon--direct" aria-hidden="true"></span>其他日常网络</p>
+            <div class="route-flow" aria-label="你的手机直连本地网络">
+              <span>你的手机</span><i aria-hidden="true"></i><strong>本地网络</strong>
+            </div>
+          </article>
+        </div>
+        <p class="routing-caption">应用可用性随网络、内容地区和账号条件变化，以内测结果为准。</p>
+      </div>
+    </section>
+
+    <section class="section install" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="install-intro install-intro--download">
+          <div>
+            <h2 id="app-title">下载乡线</h2>
+            <p>在下载页查看 Windows、Android 与 Mac 的安装包和发布状态。</p>
+          </div>
+          <a class="button button--teal" href="./downloads.html">前往下载页</a>
+        </div>
+        <div class="platforms" data-ios-availability hidden>
+          <article class="platform">
+            <div class="platform__top">
+              <span class="platform-icon platform-icon--ios" aria-hidden="true"><i></i></span>
+              <h3>iPhone</h3>
+            </div>
+            <p>通过 TestFlight 获取内测版。</p>
+            <a class="button button--teal" data-ios-download hidden>打开 TestFlight</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-inner">
+        <h2 id="faq-title">常见问题</h2>
+        <div class="faq-list">
+          <details>
+            <summary>乡线适合什么场景？</summary>
+            <p>首版面向常住泰国的海外华人，优先验证常用国内影音的播放体验。可用应用以后续测试清单为准。</p>
+          </details>
+          <details>
+            <summary>打开乡线后，其他应用会受影响吗？</summary>
+            <p>默认智能分流。匹配规则的请求经过乡线线路，其他网页和应用流量通过本地网络访问。</p>
+          </details>
+          <details>
+            <summary>为什么首版采用 WireGuard？</summary>
+            <p>WireGuard 适合优先验证移动端吞吐和切网恢复。实际体验由泰国本地网络、大陆出口的带宽和晚高峰拥塞共同决定。</p>
+          </details>
+          <details>
+            <summary>现在可以连接中国大陆线路吗？</summary>
+            <p>目前线路面向邀请内测账号。使用内测账号登录后，可在应用内查看可用线路。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./" aria-label="乡线 XiangLine 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>乡线</strong><span>XiangLine</span></span>
+      </a>
+      <a href="./downloads.html">应用下载</a>
+      <a href="./privacy.html">隐私说明</a>
+      <a class="photo-credit" href="https://unsplash.com/photos/an-aerial-view-of-the-ocean-and-rocks-YSiosBzWe04" rel="noreferrer">海岸照片 · Erwann Stephanne</a>
+    </div>
+  </footer>
+</body>
+</html>

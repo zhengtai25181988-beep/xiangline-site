@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b34">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>好友邀请 · 乡线 XiangLine</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./invite.js" defer></script>
+</head>
+<body class="download-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./" aria-label="乡线 XiangLine 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>乡线</strong><span>XiangLine</span></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-cta" href="./downloads.html">应用下载</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="download-intro">
+      <div class="wrap">
+        <h1>好友邀请你使用乡线</h1>
+        <p>注册时填写邀请码，首次成功连接后可获得会员优惠。</p>
+      </div>
+    </header>
+    <div class="wrap download-content invite-content">
+      <section class="platform invite-card" aria-labelledby="invite-title">
+        <h2 id="invite-title">领取邀请优惠</h2>
+        <div data-invite-details hidden>
+          <label for="invite-code">邀请码</label>
+          <div class="invite-code-row">
+            <input id="invite-code" type="text" readonly autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="button button--teal" type="button" data-copy-code>复制邀请码</button>
+          </div>
+          <p class="invite-notice" data-invite-notice aria-live="polite"></p>
+        </div>
+        <p data-invite-empty hidden>这条链接没有有效格式的邀请码。你可以向好友索取邀请码。</p>
+        <ol>
+          <li>下载并打开乡线应用。</li>
+          <li>注册新账号时，在「邀请码」一栏填入上方代码。</li>
+          <li>首次成功连接后，会员优惠自动到账。</li>
+        </ol>
+        <a class="button button--coral" href="./downloads.html">下载乡线</a>
+        <noscript><p>启用 JavaScript 后可在此复制邀请码，也可请好友直接发给你。</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./" aria-label="乡线 XiangLine 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>乡线</strong><span>XiangLine</span></span>
+      </a>
+      <a href="./privacy.html">隐私说明</a>
+    </div>
+  </footer>
+</body>
+</html>

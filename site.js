@@ -22,10 +22,14 @@ function setInstallStatus(card, message) {
   card.querySelector('[data-package-status]').textContent = message;
 }
 
+function setUnpublishedStatus(card, message) {
+  if (!card.hasAttribute('data-available')) setInstallStatus(card, message);
+}
+
 async function showInstallPackage(card, release) {
   const entry = release[card.dataset.package];
   if (entry == null) {
-    setInstallStatus(card, '未发布');
+    setUnpublishedStatus(card, '未发布');
     return;
   }
   const extension = typeof entry.path === 'string' ? entry.path.match(packagePath)?.[1]?.toLowerCase() : undefined;
@@ -33,7 +37,7 @@ async function showInstallPackage(card, release) {
   if (!extension || !Object.hasOwn(formats, extension) ||
       typeof entry.version !== 'string' || !entry.version.trim() || entry.version.length > 64 ||
       (entry.bytes != null && (!Number.isSafeInteger(entry.bytes) || entry.bytes <= 0))) {
-    setInstallStatus(card, '安装包暂不可用');
+    setUnpublishedStatus(card, '安装包暂不可用');
     return;
   }
 
@@ -52,7 +56,7 @@ async function showInstallPackage(card, release) {
   const share = card.dataset.package === 'android' && typeof entry.fallback === 'string' &&
     gofileShare.test(entry.fallback) && Number.isSafeInteger(size);
   if (!direct && !share) {
-    setInstallStatus(card, '安装包暂不可用');
+    setUnpublishedStatus(card, '安装包暂不可用');
     return;
   }
 
@@ -102,7 +106,7 @@ async function loadRelease() {
     }
     await Promise.all([...cards].map(card => showInstallPackage(card, release)));
   } catch {
-    for (const card of cards) setInstallStatus(card, '暂时无法获取发布状态');
+    for (const card of cards) setUnpublishedStatus(card, '暂时无法获取发布状态');
   }
 }
 
